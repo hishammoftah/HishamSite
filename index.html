@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hisham Moftah — Senior Automation Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e14;
+    --panel: #0f1520;
+    --border: #1e2d42;
+    --accent: #00d4ff;
+    --accent2: #ff6b00;
+    --text: #c8d8e8;
+    --muted: #5a7a9a;
+    --mono: 'Share Tech Mono', monospace;
+    --sans: 'Barlow', sans-serif;
+    --display: 'Barlow Condensed', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* SCANLINE */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 2px,
+      rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(10,14,20,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    color: var(--accent);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-circuit {
+    position: absolute;
+    right: 0; top: 0;
+    width: 55%;
+    height: 100%;
+    opacity: 0.07;
+    background-image:
+      radial-gradient(circle at 60% 40%, var(--accent) 0%, transparent 60%);
+  }
+
+  .hero-content { max-width: 700px; }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 2rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-transform: uppercase;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  h1 span { color: var(--accent); }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 520px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .btn-solid {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .btn-solid:hover {
+    background: transparent;
+    color: var(--accent);
+  }
+
+  .hero-stats {
+    margin-top: 4rem;
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .stat-num {
+    font-family: var(--display);
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--accent2);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-top: 0.3rem;
+    text-transform: uppercase;
+  }
+
+  /* SECTION HEADERS */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+  }
+
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ABOUT */
+  #about {
+    padding: 6rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  #about .section-header { grid-column: 1 / -1; }
+
+  .about-text p {
+    color: var(--text);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+  }
+
+  .contact-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 2rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-item:last-child { border-bottom: none; }
+
+  .contact-icon {
+    font-size: 1.2rem;
+    color: var(--accent);
+    width: 1.5rem;
+    text-align: center;
+    margin-top: 0.1rem;
+  }
+
+  .contact-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+
+  .contact-value {
+    font-size: 0.9rem;
+    color: var(--text);
+    word-break: break-all;
+  }
+
+  .contact-value a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* EXPERIENCE */
+  #experience {
+    padding: 6rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .timeline { position: relative; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .exp-item {
+    padding-left: 2.5rem;
+    padding-bottom: 3rem;
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+  }
+
+  .exp-item.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -4px; top: 6px;
+    width: 9px; height: 9px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--accent);
+  }
+
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-role {
+    font-family: var(--display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .exp-company {
+    font-size: 0.85rem;
+    color: var(--accent2);
+    margin: 0.2rem 0 1rem;
+    font-weight: 600;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .exp-bullets li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .exp-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* SKILLS */
+  #skills {
+    padding: 6rem 3rem;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skills-inner { max-width: 1200px; margin: 0 auto; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    background: var(--bg);
+    transition: border-color 0.2s, transform 0.2s;
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .skill-card.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .skill-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  .skill-name {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .skill-name::before {
+    content: '//';
+    color: var(--muted);
+  }
+
+  .skill-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* TECH TAGS */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+
+  .tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* SOFTWARE */
+  #software {
+    padding: 6rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .software-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .sw-group {
+    border: 1px solid var(--border);
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.97);
+    transition: all 0.4s ease;
+  }
+
+  .sw-group.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .sw-header {
+    background: var(--border);
+    padding: 0.6rem 1rem;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .sw-items {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .sw-item {
+    font-size: 0.82rem;
+    color: var(--text);
+    padding: 0.25rem 0;
+    border-bottom: 1px solid rgba(30,45,66,0.5);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .sw-item::before {
+    content: '›';
+    color: var(--accent2);
+  }
+
+  /* PROJECTS TABLE */
+  #projects {
+    padding: 6rem 3rem;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .projects-inner { max-width: 1200px; margin: 0 auto; overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+
+  thead tr {
+    border-bottom: 1px solid var(--accent);
+  }
+
+  th {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 400;
+  }
+
+  td {
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+  }
+
+  tr:hover td { background: rgba(0,212,255,0.03); }
+
+  td:first-child { color: #fff; font-weight: 600; }
+
+  /* EDUCATION */
+  #education {
+    padding: 6rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .edu-card {
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .edu-degree {
+    font-family: var(--display);
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #fff;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .edu-uni {
+    color: var(--accent2);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .edu-detail {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .edu-detail span:last-child { color: var(--text); }
+
+  .project-highlight {
+    background: rgba(0,212,255,0.04);
+    border: 1px solid rgba(0,212,255,0.15);
+    padding: 1.5rem;
+  }
+
+  .project-highlight h4 {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-highlight p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .grade-badge {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    padding: 0.3rem 0.75rem;
+    background: rgba(255,107,0,0.15);
+    border: 1px solid var(--accent2);
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-name {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .footer-sub {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    margin-top: 0.4rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* TERMINAL CURSOR */
+  .cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1em;
+    background: var(--accent);
+    margin-left: 4px;
+    animation: blink 1s steps(1) infinite;
+    vertical-align: text-bottom;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    #about { grid-template-columns: 1fr; padding: 4rem 1.5rem; }
+    #experience, #skills, #software, #projects, #education, footer { padding: 4rem 1.5rem; }
+    .edu-card { grid-template-columns: 1fr; }
+    h1 { font-size: 3rem; }
+    .hero-stats { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">HM // AUTOMATION.ENG</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#software">Software</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-circuit"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Senior Automation Engineer</div>
+    <h1>Hisham<br><span>Moftah</span></h1>
+    <p class="hero-sub">Designing, implementing, and managing complex automation systems — SCADA, PLC, HMI, and instrumentation — for water treatment and industrial processes across Egypt.<span class="cursor"></span></p>
+    <div class="hero-cta">
+      <a href="mailto:HISHAMELSOIFY10@GMIAL.COM" class="btn btn-solid">Contact Me</a>
+      <a href="#experience" class="btn">View Experience</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">14+</div>
+        <div class="stat-label">Major Projects</div>
+      </div>
+      <div>
+        <div class="stat-num">10k+</div>
+        <div class="stat-label">Max IO Points</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">SCADA Platforms</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-text">
+    <p>Seasoned Senior Automation Engineer with a proven track record in designing, implementing, and managing complex automation systems across water treatment, industrial, and infrastructure sectors.</p>
+    <p>Currently serving as Automation Department Manager and R&D Department Manager at RMG Automation Solutions, leading teams in technical project management, research & innovation, and product development.</p>
+    <p>Committed to delivering innovative solutions, optimizing system performance, and ensuring seamless integration of automation technologies for improved operational efficiency and productivity.</p>
+    <div class="tags">
+      <span class="tag">SCADA</span>
+      <span class="tag">PLC</span>
+      <span class="tag">HMI</span>
+      <span class="tag">Water Treatment</span>
+      <span class="tag">Process Control</span>
+      <span class="tag">Instrumentation</span>
+      <span class="tag">R&D Management</span>
+    </div>
+  </div>
+  <div class="contact-card">
+    <div class="contact-item">
+      <div class="contact-icon">📞</div>
+      <div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-value">+20 114 108 0056</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value"><a href="mailto:HISHAMELSOIFY10@GMIAL.COM">hishamelsoify10@gmail.com</a></div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">🔗</div>
+      <div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-value"><a href="https://www.linkedin.com/in/hesham-mofah-4a272238b" target="_blank">linkedin.com/in/hesham-mofah</a></div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">📍</div>
+      <div>
+        <div class="contact-label">Location</div>
+        <div class="contact-value">Beni Suef, Egypt</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+    <div class="exp-item">
+      <div class="exp-date">DEC 2024 — PRESENT</div>
+      <div class="exp-role">Automation & R&D Department Manager</div>
+      <div class="exp-company">RMG Automation Solutions — Water Treatment</div>
+      <ul class="exp-bullets">
+        <li>Technical & Project Management across automation department operations</li>
+        <li>Team Leadership, coordination, and inter-departmental communication</li>
+        <li>Research & Innovation driving new product development initiatives</li>
+        <li>Technical strategy formulation and team & project oversight</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">OCT 2022 — DEC 2024</div>
+      <div class="exp-role">Senior Automation Engineer & Team Leader</div>
+      <div class="exp-company">RMG Automation Solutions — Water Treatment</div>
+      <ul class="exp-bullets">
+        <li>Led a team of automation engineers designing and implementing systems for water treatment processes</li>
+        <li>Provided technical expertise in system integration, troubleshooting, and optimization</li>
+        <li>Oversaw automation strategies to improve operational efficiency and productivity</li>
+        <li>Mentored and trained junior automation engineers</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">JUL 2020 — OCT 2022</div>
+      <div class="exp-role">Junior Automation Engineer</div>
+      <div class="exp-company">RMG Automation Solutions — Water Treatment</div>
+      <ul class="exp-bullets">
+        <li>Assisted in designing, developing, and implementing automation systems for water treatment</li>
+        <li>Conducted system integration and troubleshooting activities</li>
+        <li>Participated in maintenance and upgrade activities to enhance system performance</li>
+        <li>Ensured compliance with safety standards and regulatory requirements</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">MAY 2020 — JUL 2020</div>
+      <div class="exp-role">Electrical Engineer</div>
+      <div class="exp-company">Volta Electric Company</div>
+      <ul class="exp-bullets">
+        <li>Designed and installed electrical systems for industrial projects</li>
+        <li>Conducted electrical testing, troubleshooting, and maintenance</li>
+        <li>Developed electrical diagrams, schematics, and technical documentation</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="skills-inner">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Core Skills</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-name">PLC Programming</div>
+        <div class="skill-desc">Deep understanding of Programmable Logic Controllers with expertise in Ladder Logic, Structured Text, FBD, SFC, and IL. Develops complex control algorithms for industrial automation.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">HMI / SCADA Systems</div>
+        <div class="skill-desc">Proficient in designing intuitive operator interfaces, configuring alarms and events, and monitoring/controlling industrial processes using Citect, Aveva, WinCC, and more.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Industrial Communication</div>
+        <div class="skill-desc">Expert in Modbus TCP/IP, Modbus RTU, Profibus, PROFINET, Ethernet/IP, and OPC. Configures managed/unmanaged switches, industrial routers, and GPRS systems.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Electrical & Instrumentation</div>
+        <div class="skill-desc">Installs and calibrates instruments from NEVILKO, Siemens, Endress Hauser, FUJI, Badger, and Aplisens. Covers level, flow, pressure, temperature, and water quality analyzers.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Process Control</div>
+        <div class="skill-desc">Expertise in PID control for water treatment processes. Tunes control loops, optimizes process parameters, and ensures stable and efficient plant operations.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Data Acquisition & Analysis</div>
+        <div class="skill-desc">Proficient with historians, data loggers, and analytics platforms. Connects SQL Server 2019 to Citect SCADA for data storage and retrieval. Excel-based analysis with SQL.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Project Management</div>
+        <div class="skill-desc">Leads automation projects from conception to implementation — defining requirements, creating schedules, allocating resources, and delivering within budget and timeline constraints.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Troubleshooting & Maintenance</div>
+        <div class="skill-desc">Strong diagnostic skills for automation systems. Applies preventive and corrective maintenance practices to ensure reliable and continuous operation of industrial systems.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOFTWARE -->
+<section id="software">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Software & Tools</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="software-grid">
+    <div class="sw-group">
+      <div class="sw-header">PLC — Schneider</div>
+      <div class="sw-items">
+        <div class="sw-item">Control Expert (Unity Pro)</div>
+        <div class="sw-item">Machine Expert Basic</div>
+        <div class="sw-item">Machine Expert</div>
+        <div class="sw-item">PL7 PRO</div>
+      </div>
+    </div>
+    <div class="sw-group">
+      <div class="sw-header">PLC — Siemens / GE / Delta</div>
+      <div class="sw-items">
+        <div class="sw-item">TIA Portal (Siemens)</div>
+        <div class="sw-item">Proficy Machine Edition (GE)</div>
+        <div class="sw-item">WPLSoft (Delta)</div>
+        <div class="sw-item">ISPSoft (Delta)</div>
+      </div>
+    </div>
+    <div class="sw-group">
+      <div class="sw-header">HMI</div>
+      <div class="sw-items">
+        <div class="sw-item">Aveva Edge</div>
+        <div class="sw-item">Vijeo Designer (Schneider)</div>
+        <div class="sw-item">TIA Portal HMI (Siemens)</div>
+        <div class="sw-item">PIStudio (Wecon)</div>
+      </div>
+    </div>
+    <div class="sw-group">
+      <div class="sw-header">SCADA</div>
+      <div class="sw-items">
+        <div class="sw-item">Citect SCADA (Aveva Plant)</div>
+        <div class="sw-item">Historian Server</div>
+        <div class="sw-item">WinCC (Siemens TIA)</div>
+        <div class="sw-item">Cimplicity (GE)</div>
+      </div>
+    </div>
+    <div class="sw-group">
+      <div class="sw-header">Instrumentation</div>
+      <div class="sw-items">
+        <div class="sw-item">Simatic PDM</div>
+        <div class="sw-item">Plant Builder (Schneider)</div>
+        <div class="sw-item">Power Monitoring Project</div>
+      </div>
+    </div>
+    <div class="sw-group">
+      <div class="sw-header">Communication</div>
+      <div class="sw-items">
+        <div class="sw-item">Ethernet Switch Configurator</div>
+        <div class="sw-item">Modscan32</div>
+        <div class="sw-item">Advanced IP Scanner</div>
+        <div class="sw-item">Sinecpni (Siemens)</div>
+      </div>
+    </div>
+    <div class="sw-group">
+      <div class="sw-header">Programming</div>
+      <div class="sw-items">
+        <div class="sw-item">C / C++</div>
+        <div class="sw-item">Python</div>
+        <div class="sw-item">SQL Server 2019</div>
+        <div class="sw-item">Ladder, FBD, ST, SFC, IL</div>
+      </div>
+    </div>
+    <div class="sw-group">
+      <div class="sw-header">Graphic & Design</div>
+      <div class="sw-items">
+        <div class="sw-item">Shaper 3D</div>
+        <div class="sw-item">Inkscape</div>
+        <div class="sw-item">Microsoft Office Suite</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS TABLE -->
+<section id="projects">
+  <div class="projects-inner">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Project Portfolio</h2>
+      <div class="section-line"></div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Project</th>
+          <th>Location</th>
+          <th>Client</th>
+          <th>IO / PLC Vendor</th>
+          <th>SCADA</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Moysat WWTP</td><td>Edfu, Aswan</td><td>Zero One Co.</td><td>680 / Schneider</td><td>1.5k / Citect</td></tr>
+        <tr><td>Mahameed WWTP</td><td>Edfu, Aswan</td><td>Elnabwy Co.</td><td>680 / Schneider</td><td>1.5k / Citect</td></tr>
+        <tr><td>ARMANT WTP</td><td>Armant, Luxor</td><td>VEOLIA Co.</td><td>1,100 / Schneider</td><td>1.5k / Citect</td></tr>
+        <tr><td>Kanteer WWTP</td><td>Faqus, Sharqia</td><td>Proservice Co.</td><td>750 / Schneider</td><td>1.5k / Citect</td></tr>
+        <tr><td>Ras El Bar WWTP</td><td>Ras El Bar, Damietta</td><td>Fine Beak Co.</td><td>600 / Schneider</td><td>1.5k / Citect</td></tr>
+        <tr><td>Mahaletmeseer WTP</td><td>Qutor, Gharbia</td><td>Fine Beak Co.</td><td>400 / GE</td><td>HMI / Siemens</td></tr>
+        <tr><td>10th of Ramadan WWTP</td><td>10th of Ramadan</td><td>Intech Co.</td><td>3,100 / Schneider</td><td>Unlimited / Citect</td></tr>
+        <tr><td>Lifting 7 WWPS</td><td>10th of Ramadan</td><td>Fine Beak Co.</td><td>300 / Schneider</td><td>1.5k / Citect</td></tr>
+        <tr><td>Intake & Booster WPS</td><td>10th of Ramadan</td><td>Badr Co.</td><td>2,300 / Schneider</td><td>2×1.5k / Citect</td></tr>
+        <tr><td>Elkayan UF</td><td>Elkayan</td><td>Schneider</td><td>3,000 / Schneider</td><td>5k / Citect</td></tr>
+        <tr><td>EL Areesh RO</td><td>El Areesh</td><td>Schneider</td><td>4,000 / Schneider</td><td>10k / Citect</td></tr>
+        <tr><td>West 6th October WWTP</td><td>6th of October</td><td>Fine Beak Co.</td><td>4,500 / Schneider</td><td>10k / Citect</td></tr>
+        <tr><td>Fountain System</td><td>New Capital</td><td>New Capital Co.</td><td>1,200 / Schneider</td><td>Basic HMI</td></tr>
+        <tr><td>Assiut WTS</td><td>Assiut</td><td>Fine Beak Co.</td><td>1,100 / Siemens</td><td>1.5k / Citect</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-card">
+    <div>
+      <div class="edu-degree">B.Sc. Electronic Engineering</div>
+      <div class="edu-uni">Menofia University — Faculty of Electronic Engineering</div>
+      <div class="edu-detail"><span>Department</span><span>Industrial Electronics & Control</span></div>
+      <div class="edu-detail"><span>Overall Grade</span><span>Good</span></div>
+      <div class="edu-detail"><span>Graduation</span><span>May 2017</span></div>
+    </div>
+    <div class="project-highlight">
+      <h4>Graduation Project</h4>
+      <p>Building Management System (BMS) — A full automation, monitoring, energy saving and data analysis solution for the customer service building in Banha, developed in collaboration with ELARABY Group and Professor Dr. Mohammed Ibrahim using Schneider products.</p>
+      <span class="grade-badge">Project Grade: Excellent — 99%</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Hisham Moftah</div>
+  <div class="footer-sub">Senior Automation Engineer // Beni Suef, Egypt</div>
+  <div class="tags" style="justify-content:center; margin-top:1.5rem;">
+    <a href="mailto:HISHAMELSOIFY10@GMIAL.COM" class="btn" style="font-size:0.7rem; padding:0.6rem 1.2rem;">Email</a>
+    <a href="https://www.linkedin.com/in/hesham-mofah-4a272238b" target="_blank" class="btn" style="font-size:0.7rem; padding:0.6rem 1.2rem;">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.exp-item, .skill-card, .sw-group').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
